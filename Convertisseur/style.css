@@ -1,1 +1,103 @@
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #12263a;
+  background: #f2f5f8;
+}
+
+header {
+  padding: 1rem;
+  text-align: center;
+  color: #ffffff;
+  background: #c51277;
+}
+
+
+
+h1 {
+  margin: 0;
+}
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* ===== Formulaire ===== */
+form {
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid #d5dde5;
+  border-radius: 8px;
+}
+
+label {
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  color: #12263a;
+  background: #ffffff;
+  border: 1px solid #8a9aa9;
+  border-radius: 6px;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  color: #ffffff;
+  background: #c51277;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===== Unités de départ et d'arrivée (Grid) ===== */
+.unites {
+  display: grid;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+/* ===== Messages ===== */
+.erreur {
+  min-height: 1.2em;
+  margin: 0.25rem 0 0;
+  color: #2f18b4;
+}
+
+.resultat {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-align: center;
+  background: #e6f4f6;
+  border-radius: 6px;
+}
+
+/* Cache le cadre du résultat tant qu'il est vide */
+.resultat:empty {
+  display: none;
+}
+
+/* ===== Responsive : écran plus large ===== */
+@media (min-width: 600px) {
+  .unites {
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
 
