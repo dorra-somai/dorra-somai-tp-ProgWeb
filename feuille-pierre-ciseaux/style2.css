@@ -1,1 +1,205 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #12263a;
+  background: #f2f5f8;
+}
+
+header,
+footer {
+  padding: 1rem;
+  text-align: center;
+  color: #ffffff;
+  background: #9b506f;
+}
+
+header p {
+  margin: 0.25rem 0 0;
+}
+
+
+h1,
+h2 {
+  margin: 0 0 0.5rem;
+}
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+section {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid #d5dde5;
+  border-radius: 8px;
+}
+
+/* ===== Scores (Flexbox) ===== */
+.scores {
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.2rem;
+}
+
+.scores p {
+  margin: 0;
+}
+
+/* Le bloc qui contient les dessins ne doit rien afficher */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ===== Arène (Flexbox) ===== */
+.arene {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.arene p {
+  margin: 0 0 0.25rem;
+}
+
+.arene svg {
+  width: 110px;
+  height: 110px;
+  background: #ffffff;
+  border: 3px solid #9b506f;
+  border-radius: 50%;
+}
+
+.vs {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #9b506f;
+}
+
+/* ===== Boutons de choix ===== */
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+button {
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-size: 1.1rem;
+  color: #ffffff;
+  background: #9b506f;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Chaque bouton contient un personnage au-dessus du texte */
+.btn-choix {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 110px;
+  transition: transform 0.2s; /* animation au survol */
+}
+
+.btn-choix svg {
+  width: 70px;
+  height: 70px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.btn-choix:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+
+button:disabled {
+  background: #8a9aa9;
+  cursor: not-allowed;
+}
+
+.btn-rejouer {
+  margin-bottom: 1rem;
+  background: #5c6b7a;
+}
+
+/* ===== Résultat ===== */
+.resultat {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.resultat.gagne {
+  color: #067647;
+}
+
+.resultat.perdu {
+  color: #b42318;
+}
+
+#choix-ordi {
+  margin: 0 0 0.5rem;
+}
+
+/* ===== Historique ===== */
+#historique {
+  margin: 0;
+  padding-left: 1.5rem;
+  text-align: left;
+}
+
+/* Animation : chaque nouvelle ligne apparaît en douceur */
+#historique li {
+  animation: apparition 0.4s;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pour les personnes qui préfèrent éviter les animations */
+@media (prefers-reduced-motion: reduce) {
+  #historique li {
+    animation: none;
+  }
+
+  .btn-choix {
+    transition: none;
+  }
+}
+
+/* ===== Responsive : petits écrans ===== */
+@media (max-width: 400px) {
+  .btn-choix {
+    width: 90px;
+  }
+
+  .arene svg {
+    width: 90px;
+    height: 90px;
+  }
+}
 
