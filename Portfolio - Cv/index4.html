@@ -1,1 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dorra Somai – Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a class="logo" href="#accueil">Dorra Somai</a>
+      <ul>
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#experiences">Expériences</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="btn-theme" type="button">Mode sombre</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Présentation -->
+    <section id="accueil" class="accueil">
+      <div>
+        <h1>Dorra Somai</h1>
+        <p class="titre">Étudiante en Business Intelligence / Web junior</p>
+        <p>Étudiante à l'ESEN, j'aime le développement web et l'analyse de données.
+           Je cherche un stage pour mettre mes compétences en pratique.</p>
+      </div>
+      <img src="Ai face 1.jpg" width="220" height="220" alt="Portrait de Dorra Somai">
+    </section>
+
+    <!-- Formation -->
+    <section id="formation">
+      <h2>Formation</h2>
+      <article>
+        <h3>Licence en Business Intelligence</h3>
+        <p>ESEN, La Manouba – 2<sup>e</sup> année (en cours)</p>
+      </article>
+      <article>
+        <h3>Baccalauréat, section informatique</h3>
+        <p> 2025</p>
+      </article>
+    </section>
+
+    <!-- Expériences -->
+    <section id="experiences">
+      <h2>Expériences</h2>
+      <article>
+        <h3>Membre du club Hive</h3>
+        <p>ESEN – participation à l'organisation d'un événement.</p>
+      </article>
+    </section>
+
+    <!-- Compétences : la liste est remplie par le JavaScript -->
+    <section id="competences">
+      <h2>Compétences</h2>
+      <ul id="liste-competences"></ul>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets">
+      <h2>Projets</h2>
+      <article>
+        <h3>Site web de gaming</h3>
+        <p>Projet de programmation web (HTML, CSS, JavaScript), en cours.</p>
+      </article>
+      <article>
+        <h3>Ce portfolio</h3>
+        <p>Page responsive avec mode sombre et formulaire de contact validé.</p>
+      </article>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>E-mail : <a href="mailto:dorra.somai@gmail.com">dorra.somai@gmail.com</a></p>
+
+      <form id="formulaire" novalidate>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom">
+        <p class="erreur" id="erreur-nom"></p>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email">
+        <p class="erreur" id="erreur-email"></p>
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="4"></textarea>
+        <p class="erreur" id="erreur-message"></p>
+
+        <button type="submit">Envoyer</button>
+        <p class="succes" id="succes"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Dorra Somai – TP Programmation Web, ESEN</p>
+    
+  </footer>
+
+  <button id="btn-haut" type="button" hidden>↟</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
 
