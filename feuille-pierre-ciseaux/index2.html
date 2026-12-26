@@ -1,1 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pierre – Feuille – Ciseaux</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Les dessins des personnages sont définis une seule fois ici,
+       puis réutilisés avec <use> dans les boutons et dans l'arène. -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+
+    <!-- Pierre : grosse et en colère -->
+    <symbol id="perso-pierre">
+      <rect x="28" y="80" width="14" height="10" rx="4" fill="#6b655f"/>
+      <rect x="58" y="80" width="14" height="10" rx="4" fill="#6b655f"/>
+      <path d="M20 80 L13 52 L27 26 L52 14 L75 26 L88 53 L80 80 Z"
+            fill="#a8a29e" stroke="#4b4640" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M52 14 L75 26 L88 53 L80 80 L62 80 L70 50 L58 28 Z" fill="#8f8a85" opacity="0.6"/>
+      <circle cx="38" cy="56" r="10" fill="#fff" stroke="#3b1f1f" stroke-width="3"/>
+      <circle cx="64" cy="56" r="10" fill="#fff" stroke="#3b1f1f" stroke-width="3"/>
+      <circle cx="39" cy="58" r="6" fill="#3b1f1f"/>
+      <circle cx="63" cy="58" r="6" fill="#3b1f1f"/>
+      <path d="M26 42 L46 50 M76 42 L56 50" fill="none" stroke="#3b1f1f"
+            stroke-width="4" stroke-linecap="round"/>
+      <path d="M44 72 Q51 66 58 72" fill="none" stroke="#3b1f1f"
+            stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Feuille : toute triste -->
+    <symbol id="perso-feuille">
+      <path d="M24 12 L72 12 L72 22 L78 28 L76 84 L24 84 Z"
+            fill="#fff" stroke="#6b6b6b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M30 12 V84" stroke="#f0a0a0" stroke-width="2"/>
+      <path d="M34 26 H66 M34 34 H70" stroke="#9ec5e8" stroke-width="2"/>
+      <circle cx="42" cy="54" r="8" fill="#3b1f1f"/>
+      <circle cx="62" cy="54" r="8" fill="#3b1f1f"/>
+      <circle cx="44" cy="51" r="2.5" fill="#fff"/>
+      <circle cx="64" cy="51" r="2.5" fill="#fff"/>
+      <circle cx="40" cy="68" r="3" fill="#7dc4f0"/>
+      <circle cx="64" cy="68" r="3" fill="#7dc4f0"/>
+      <path d="M32 44 L46 40 M72 44 L58 40" fill="none" stroke="#3b1f1f"
+            stroke-width="3" stroke-linecap="round"/>
+      <path d="M45 76 Q52 70 59 76" fill="none" stroke="#3b1f1f"
+            stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Ciseaux : contents d'eux -->
+    <symbol id="perso-ciseaux">
+      <path d="M50 56 L28 8 L38 6 L54 50 Z" fill="#c9ccd1" stroke="#555"
+            stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 56 L72 8 L62 6 L46 50 Z" fill="#c9ccd1" stroke="#555"
+            stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 56 L38 68 M50 56 L62 68" fill="none" stroke="#c0392b"
+            stroke-width="7" stroke-linecap="round"/>
+      <circle cx="34" cy="78" r="13" fill="none" stroke="#c0392b" stroke-width="7"/>
+      <circle cx="66" cy="78" r="13" fill="none" stroke="#c0392b" stroke-width="7"/>
+      <circle cx="44" cy="52" r="5" fill="#fff" stroke="#3b1f1f" stroke-width="1.5"/>
+      <circle cx="56" cy="52" r="5" fill="#fff" stroke="#3b1f1f" stroke-width="1.5"/>
+      <circle cx="44" cy="53" r="2.5" fill="#3b1f1f"/>
+      <circle cx="56" cy="53" r="2.5" fill="#3b1f1f"/>
+    </symbol>
+
+    <!-- Point d'interrogation avant la première manche -->
+    <symbol id="perso-vide">
+      <text x="50" y="68" text-anchor="middle" font-size="56" font-weight="bold"
+            font-family="Arial, sans-serif" fill="#9b506f">?</text>
+    </symbol>
+  </svg>
+
+  <header>
+    <h1>Pierre – Feuille – Ciseaux</h1>
+    <p>Le premier qui atteint 5 points gagne la partie !</p>
+  </header>
+
+  <main>
+    <!-- Scores -->
+    <section class="scores" aria-label="Scores">
+      <p>Joueur : <strong id="score-joueur">0</strong></p>
+      <p>Ordinateur : <strong id="score-ordi">0</strong></p>
+    </section>
+
+    <!-- Choix du joueur : les personnages sont les boutons -->
+    <section>
+      <h2>Fais ton choix</h2>
+      <div class="choix">
+        <button type="button" class="btn-choix" data-choix="pierre">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#perso-pierre"/></svg>
+          Pierre
+        </button>
+        <button type="button" class="btn-choix" data-choix="feuille">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#perso-feuille"/></svg>
+          Feuille
+        </button>
+        <button type="button" class="btn-choix" data-choix="ciseaux">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#perso-ciseaux"/></svg>
+          Ciseaux
+        </button>
+      </div>
+    </section>
+
+    <!-- Arène : le choix du joueur contre celui de l'ordinateur -->
+    <section aria-live="polite">
+      <div class="arene">
+        <div>
+          <p>Toi</p>
+          <svg id="arene-joueur" viewBox="0 0 100 100" aria-hidden="true"><use href="#perso-vide"/></svg>
+        </div>
+        <p class="vs">VS</p>
+        <div>
+          <p>Ordinateur</p>
+          <svg id="arene-ordi" viewBox="0 0 100 100" aria-hidden="true"><use href="#perso-vide"/></svg>
+        </div>
+      </div>
+
+      <p id="choix-ordi"></p>
+      <p id="resultat" class="resultat"></p>
+    </section>
+
+    <button type="button" id="btn-rejouer" class="btn-rejouer">Rejouer</button>
+
+    <!-- Historique des manches -->
+    <section>
+      <h2>Historique</h2>
+      <ol id="historique"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>^‿^</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
 
