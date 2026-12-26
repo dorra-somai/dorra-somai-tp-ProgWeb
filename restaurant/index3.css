@@ -1,1 +1,158 @@
+body {
+    margin: 0;
+        
+    background-image:
+
+    url("WhatsApp\ Image\ 2026-12-23\ at\ 1.59.02\ PM.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: white;
+    font-family: Georgia, serif;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    border-bottom: 2px solid #c99a36;
+}
+
+header h1 {
+    color: #e8b94f;
+    font-size: 40px;
+    font-style: italic;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    font-size: 30px;
+    border: 2px solid #e8b94f;
+    border-radius: 15px;
+    padding: 8px 15px;
+}
+
+/* WELCOME SECTION */
+
+#welcome {
+    width: 65%;
+    padding: 90px 7%;
+}
+
+#welcome h2 {
+    font-size: 48px;
+    font-style: italic;
+}
+
+#restaurant-name {
+    color: #e8b94f;
+    font-size: 52px;
+    margin-bottom: 30px;
+}
+
+#welcome p {
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+#welcome ul {
+    list-style: none;
+   
+}
+#welcome li {
+     margin:20px ;
+    margin-left: 0;
+}
+
+#welcome li a {
+    text-decoration: none;
+    color: #f0c45b;
+    font-size: 25px;
+   
+}
+
+/* MENU BUTTON */
+
+#menu {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #850b0b;
+    color: #f5c75c;
+    border: 2px solid #d9a638;
+    padding: 15px 45px;
+    font-size: 27px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+#menu:hover {
+    background-color: #b51a1a;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    border-top: 2px solid #c99a36;
+    background-color: rgba(0,0,0,0.65);
+    line-height: 2;
+}
+
+footer h3 {
+    color: #e8b94f;
+}
+
+#copyright {
+    border-top: 1px solid #9c762b;
+    margin-top: 15px;
+    padding-top: 15px;
+}
+
+/* PHONE */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    #welcome {
+        width: 100%;
+        padding: 60px 25px;
+    }
+
+    #welcome h2 {
+        font-size: 32px;
+    }
+
+    #restaurant-name {
+        font-size: 35px;
+    }
+
+    #welcome p {
+        font-size: 17px;
+    }
+
+    #welcome li {
+        font-size: 20px;
+    }
+
+}
 
